@@ -87,5 +87,10 @@ BeatStream/
 * Better animations and transitions
 
 ---
+##  Live demo link
 
+ [live demo](https://pam-anne.github.io/gomycode-music-app/)
 
+---
+
+    
