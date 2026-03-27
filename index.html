@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeatStream Pro</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <style>
+      .music-card {
+        transition: all 0.3s ease;
+      }
+      .music-card:hover {
+        transform: translateY(-5px);
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #8b5cf6;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white min-h-screen font-sans transition-colors duration-300"
+  >
+    <!-- ================= HEADER ================= -->
+    <header
+      class="p-6 bg-white dark:bg-slate-800 shadow-xl sticky top-0 z-50 border-b border-slate-200 dark:border-slate-700"
+    >
+      <div
+        class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <!-- Logo + Theme -->
+        <div class="flex items-center gap-4">
+          <h1
+            class="text-3xl font-bold bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent cursor-pointer"
+            onclick="location.reload()"
+          >
+            BeatStream 🎧
+          </h1>
+
+          <!-- Back -->
+          <button
+            id="backBtn"
+            class="group flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-purple-500 hover:text-white transition-all duration-300 shadow-sm disabled:opacity-40"
+          >
+            <span class="text-lg group-hover:-translate-x-1 transition"
+              >⬅️</span
+            >
+            <span class="hidden sm:inline text-sm font-medium">Back</span>
+          </button>
+
+          <!-- Forward -->
+          <button
+            id="forwardBtn"
+            class="group flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-purple-500 hover:text-white transition-all duration-300 shadow-sm disabled:opacity-40"
+          >
+            <span class="text-lg group-hover:translate-x-1 transition">➡️</span>
+            <span class="hidden sm:inline text-sm font-medium">Forward</span>
+          </button>
+
+          <button
+            id="themeToggle"
+            class="p-2 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition"
+          >
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+
+        <!-- Search -->
+        <div class="flex flex-col w-full md:w-2/3 gap-2">
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search songs, artists..."
+              class="w-full px-4 py-2 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+
+            <button
+              id="searchBtn"
+              class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold transition"
+            >
+              Search
+            </button>
+
+            <button
+              id="viewFavsBtn"
+              class="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 px-4 py-2 rounded-lg font-semibold transition flex items-center gap-2"
+            >
+              ❤️ <span class="hidden sm:inline">Favorites</span>
+            </button>
+          </div>
+
+          <!--  Recent Searches -->
+          <div
+            id="recentSearches"
+            class="text-sm text-slate-500 dark:text-slate-400 flex flex-wrap gap-2"
+          ></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <main class="max-w-6xl mx-auto p-6">
+      <h2
+        id="sectionTitle"
+        class="text-2xl font-semibold mb-6 text-slate-500 dark:text-slate-400"
+      >
+        🔥 Top Charts
+      </h2>
+
+      <!--  RESPONSIVE GRID FIX -->
+      <div
+        id="resultsGrid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+      ></div>
+    </main>
+
+    <!-- ================= ARTIST MODAL ================= -->
+    <div
+      id="artistModal"
+      class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50"
+    >
+      <div
+        class="bg-white dark:bg-slate-800 p-6 rounded-xl max-w-md w-full relative"
+      >
+        <button
+          onclick="closeModal()"
+          class="absolute top-2 right-3 text-xl hover:text-red-500"
+        >
+          ✖
+        </button>
+
+        <div id="artistContent"></div>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="text-center text-sm text-slate-400 py-6">
+      Built with ❤️ using the Deezer API
+    </footer>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
